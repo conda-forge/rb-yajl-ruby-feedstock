@@ -1,5 +1,5 @@
 {% set name = "yajl-ruby" %}
-{% set version = "1.4.1" %}
+{% set version = "1.4.4" %}
 
 package:
   name: rb-{{ name|lower }}
@@ -7,19 +7,18 @@ package:
 
 source:
   url: https://rubygems.org/downloads/{{ name }}-{{ version }}.gem
-  sha256: 6e32e6e681c2861e99e7389ebcca70d56cb9357b223f09fb0857e2444ee1609b
+  sha256: d7d8f5a3d7f044fcd29a61b41f58aa44ab127ab357e572dace54ea4ea6a2f1c3
 
 build:
-  number: 1
+  number: 0
   script:
-    - gem install -N -l -V --norc --ignore-dependencies -n $PREFIX/bin {{ name }}-{{ version }}.gem
-      && gem unpack {{ name }}-{{ version }}.gem
-      && make -C {{ PREFIX }}/lib/ruby/gems/{{ ruby }}.0/gems/{{ name }}-{{ version }}/ext/yajl clean
+    - gem install -N -l -V --norc --ignore-dependencies -n $PREFIX/bin {{ name }}-{{ version }}.gem && gem unpack {{ name }}-{{ version }}.gem && make -C {{ PREFIX }}/lib/ruby/gems/{{ ruby }}.0/gems/{{ name }}-{{ version }}/ext/yajl clean
   skip: {{ win }}
 
 requirements:
   build:
     - {{ compiler('c') }}
+    - {{ stdlib("c") }}
   host:
     - ruby
   run:
